@@ -1,0 +1,11 @@
+{
+  "name": "a-rose-for-you",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "garden:dev": "npm --prefix her-garden run dev",
+    "garden:build": "npm --prefix her-garden run build",
+    "garden:build:single": "npm --prefix her-garden run build:single"
+  }
+}

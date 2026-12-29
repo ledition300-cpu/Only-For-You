@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Birthday Written in Hearts</title>
+  <meta name="description" content="A romantic birthday surprise, made with all my heart.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Italiana&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/birthday.css">
+</head>
+<body>
+  <canvas id="hearts" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="unlockCurtain" class="unlock-curtain" role="dialog" aria-modal="true" aria-labelledby="unlockTitle" hidden>
+    <div class="unlock-card">
+      <div class="unlock-heart" aria-hidden="true">♥</div>
+      <p class="eyebrow">A little world, made for you</p>
+      <h2 id="unlockTitle">The wait was worth it</h2>
+      <button id="skipUnlock" class="btn ghost" type="button">Skip intro</button>
+    </div>
+  </div>
+  <main id="birthdayPages">
+    <section id="lock" class="scene on">
+      <div class="narrow">
+        <div class="orb" aria-hidden="true">♥</div>
+        <div class="eyebrow">Your heart has a secret</div>
+        <h1>For Your Eyes Only</h1>
+        <p class="muted">Until the day you arrived and made my world more beautiful.</p>
+        <div id="countdown" class="countdown" role="timer" aria-label="Time until your birthday"></div>
+        <p id="countdownNote" class="countdown-note hand">Every heartbeat brings me closer to celebrating you.</p>
+        <button id="peek" class="btn ghost">Whisper for a peek</button>
+        <p id="peekmsg" class="hand" aria-live="polite"></p>
+        <form id="pinForm" class="pin-form" hidden novalidate>
+          <p class="pin-prompt">One little secret stands between you and your surprise.</p>
+          <label class="pin-label" for="pinInput">Enter our four-digit code</label>
+          <input id="pinInput" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="pinFeedback">
+          <button id="pinSubmit" class="btn" type="submit">Unlock our story</button>
+          <p id="pinFeedback" class="pin-feedback" aria-live="polite"></p>
+        </form>
+        <p id="previewEntry" class="preview-entry">
+          <a class="btn ghost" href="birthday.html?preview=1">Preview all pages</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="rose" class="scene" tabindex="-1">
+      <div class="narrow">
+        <div class="rose-stage">
+          <button id="roseButton" type="button" disabled aria-label="A rose that says I love you in 143 languages." title="Loading rose">
+            <img id="rosePoster" src="assets/rose/poster.jpg" alt="A luminous pink rose made of the words I love you in 143 languages." fetchpriority="high">
+            <canvas id="roseCanvas" width="1080" height="1920" hidden></canvas>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="hello" class="scene hello-scene">
+      <div class="wrap hello-layout">
+        <div class="hello-copy">
+          <p class="hello-badge"><span aria-hidden="true">✦</span> Today is all about you <span aria-hidden="true">✦</span></p>
+          <h1 id="birthdayTitle" class="hello-title"></h1>
+          <p class="hello-intro">The world became brighter the day you arrived, 
+            my world became warmer the day I found you.</p>
+          <p class="hello-wish">May this year bring you the same joy, tenderness, and love you bring to my heart.</p>
+        </div>
+        <div class="hello-visual">
+          <div class="portrait">
+            <img id="heroImage" src="assets/gallery/optimized/hero.webp" alt="A birthday celebration with flowers, cake, and a loving couple" width="1000" height="666" loading="lazy" decoding="async">
+          </div>
+          <p class="portrait-caption"><span>Wherever you are, that is my favorite place.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="letter" class="scene">
+      <div class="narrow">
+        <div class="letter-language" role="group" aria-label="Choose the letter language">
+          <button id="letterEnglish" type="button" aria-pressed="true">English</button>
+          <button id="letterRomanizedNepali" type="button" aria-pressed="false" aria-label="Read Nepali using English letters">Nepali (English letters)</button>
+          <button id="letterPrint" type="button">Print letter</button>
+        </div>
+        <div id="letterPaper" class="letter"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="scene">
+      <div class="gallery-wrap">
+        <div class="gallery-heading">
+          <div class="eyebrow">Little moments, kept close</div>
+          <h2>Our Gallery</h2>
+          <p class="muted">A few favorite scenes from our story, drifting gently around us.</p>
+        </div>
+        <div class="gallery-stage" aria-label="Floating photo gallery">
+          <div id="galleryField" class="gallery-field" role="group" aria-label="Photos drifting around the gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="surprise" class="scene">
+      <div class="narrow">
+        <div class="eyebrow">Not wrapped in paper — written in my heart</div>
+        <div class="surprise-card">
+          <button id="surpriseBtn" class="surprise-seal btn ghost" aria-expanded="false" aria-controls="surpriseReveal" aria-label="Reveal your birthday surprise">♥</button>
+          <div id="surpriseReveal" hidden>
+            <div class="ascii-terminal">
+              <div class="ascii-terminal-bar"><span aria-hidden="true">● ● ●</span><span>for-your-eyes-only.exe</span></div>
+              <img id="surprisePortrait" class="surprise-portrait" src="assets/download.png" alt="A warm, softly lit portrait" decoding="async">
+              <p class="surprise-message" aria-live="polite"><span aria-hidden="true">&gt; </span><span id="surpriseMessage"></span></p>
+            </div>
+            <h2 tabindex="-1">A Promise for Every Tomorrow</h2>
+            <p class="surprise-copy">My birthday wish for you is bigger than one present: a lifetime of little reasons to feel loved, celebrated, and never alone.</p>
+            <div class="promises">
+              <div class="promise"><b>Whenever you need me</b>A listening ear, a hand to hold, and a safe place to land.</div>
+              <div class="promise"><b>On ordinary days</b>More laughter, small adventures, and moments worth keeping.</div>
+              <div class="promise"><b>For every birthday</b>To keep choosing you, appreciating you, and making new memories together.</div>
+            </div>
+            <p class="surprise-sign">The best gift I can give is my heart, today and all the days after. ♥</p>
+          </div>
+        </div>
+        <p class="muted">Happy birthday, my love. This is only the beginning of our next beautiful chapter.</p>
+      </div>
+    </section>
+
+    <section id="garden" class="scene">
+      <iframe id="herGardenFrame" class="garden-frame" title="Her Garden, an animated 3D flower garden" src="about:blank" loading="lazy" allow="fullscreen"></iframe>
+    </section>
+  </main>
+
+  <div id="pageTimer" class="page-timer" role="timer" aria-label="Next page in 30 seconds" hidden>
+    <span id="pageTimerFill" class="page-timer-fill" aria-hidden="true"></span>
+    <span class="page-timer-label"><span id="pageTimerText">Next page in</span> <b id="pageTimerSeconds">30</b>s</span>
+  </div>
+
+  <dialog id="galleryDialog" class="gallery-dialog" aria-label="Photo viewer">
+    <div class="gallery-viewer">
+      <button id="galleryClose" class="gallery-control gallery-close" type="button" aria-label="Close photo viewer">×</button>
+      <button id="galleryPrev" class="gallery-control gallery-prev" type="button" aria-label="Previous photo">‹</button>
+      <figure>
+        <img id="galleryFullImage" class="gallery-full-image" alt="">
+        <figcaption id="galleryCaption" class="gallery-caption"></figcaption>
+      </figure>
+      <button id="galleryNext" class="gallery-control gallery-next" type="button" aria-label="Next photo">›</button>
+    </div>
+  </dialog>
+
+  <div id="previewModeNotice" class="preview-mode-notice" role="status" hidden>
+    <span>Preview mode — scroll freely through every page</span>
+    <a href="birthday.html">Exit preview</a>
+  </div>
+
+  <script src="src/scripts/birthday.js" defer></script>
+  <script src="src/rose/languages.js" defer></script>
+  <script src="src/rose/garden.js" defer></script>
+  <script src="src/rose/film.js" defer></script>
+  <script src="src/rose/sky.js" defer></script>
+  <script src="src/rose/player.js" defer></script>
+</body>
+</html>
