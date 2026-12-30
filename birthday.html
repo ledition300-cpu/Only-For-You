@@ -13,6 +13,70 @@
 <body>
   <canvas id="hearts" aria-hidden="true"></canvas>
   <canvas id="confetti" aria-hidden="true"></canvas>
+  <svg class="chocolate-sprite" aria-hidden="true" focusable="false">
+    <symbol id="chocolate-bar" viewBox="0 0 100 112">
+      <path d="M22 10 82 20 78 100 17 89Z" fill="#fff1df" stroke="#fff1df" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M22 10 82 20 78 100 17 89Z" fill="#512613" stroke="#d7a46d" stroke-width="2"/>
+      <path d="m25 20 51 9-1 16-51-9zm-2 23 51 9-1 16-51-9zm-2 23 51 9-1 16-51-9z" fill="#75401f"/>
+      <path d="m49 25-2 61m22-57-2 61" stroke="#32150d" stroke-width="2" opacity=".8"/>
+      <path d="m27 17 47 8" stroke="#edc58e" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+    <symbol id="chocolate-bonbon" viewBox="0 0 100 112">
+      <path d="M50 8 59 20 75 13 77 30 94 35 84 49 94 62 77 68 76 86 59 80 50 99 40 81 23 87 22 69 5 63 16 49 6 35 23 29 24 12 41 19Z" fill="#fff1df" stroke="#fff1df" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M50 13 58 26 73 19 73 35 88 39 78 51 87 62 72 67 72 82 57 77 50 92 42 77 27 82 27 67 12 62 22 50 13 39 28 34 28 20 43 26Z" fill="#6d2b37" stroke="#dfae79" stroke-width="2"/>
+      <path d="M50 27c14 0 23 9 23 22S64 73 50 78C36 73 27 62 27 49s9-22 23-22Z" fill="#a84e5a"/>
+      <path d="M39 45c5-8 17-11 24-5" fill="none" stroke="#f4c996" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="50" cy="52" r="5" fill="#f1d4a9"/>
+    </symbol>
+    <symbol id="chocolate-truffle" viewBox="0 0 100 112">
+      <path d="M50 9c23 0 39 17 39 40 0 25-18 48-39 54C29 97 11 74 11 49 11 26 27 9 50 9Z" fill="#fff1df" stroke="#fff1df" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M50 14c20 0 34 15 34 35 0 22-16 42-34 48-18-6-34-26-34-48 0-20 14-35 34-35Z" fill="#57301d" stroke="#d29a63" stroke-width="2"/>
+      <path d="M20 46c4-17 16-27 31-28m-25 43 53-18m-43 34 40-15m-38 25 25-9" stroke="#bd8654" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <circle cx="37" cy="36" r="2" fill="#f0c797"/><circle cx="64" cy="33" r="2" fill="#f0c797"/><circle cx="70" cy="59" r="2" fill="#f0c797"/>
+    </symbol>
+    <symbol id="chocolate-cacao" viewBox="0 0 100 112">
+      <path d="M50 8c14 12 30 12 37 32 8 22-8 51-37 64C21 91 5 62 13 40 20 20 36 20 50 8Z" fill="#fff1df" stroke="#fff1df" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M50 14c13 11 27 12 32 28 7 19-7 44-32 56C25 86 11 61 18 42c5-16 19-17 32-28Z" fill="#a85735" stroke="#e0b07b" stroke-width="2"/>
+      <path d="M50 17c-8 21-8 54 0 77M39 25c-8 17-8 43 0 58m22-58c8 17 8 43 0 58" fill="none" stroke="#71351f" stroke-width="3" stroke-linecap="round"/>
+      <path d="M50 19c-3 19-3 52 0 72" fill="none" stroke="#f0c38b" stroke-width="2" opacity=".8"/>
+      <path d="M50 10c-1-5 2-8 6-9" fill="none" stroke="#527443" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="chocolate-filled" viewBox="0 0 100 112">
+      <path d="m18 13 64 6 1 74-65-7Z" fill="#fff1df" stroke="#fff1df" stroke-width="8" stroke-linejoin="round"/>
+      <path d="m18 13 64 6 1 74-65-7Z" fill="#55251a" stroke="#d6a270" stroke-width="2"/>
+      <path d="m27 23 46 4v15l-46-4zm0 22 46 4v15l-46-4zm0 22 46 4v15l-46-4Z" fill="#7a3a25"/>
+      <path d="M49 32c8 0 14 6 14 13 0 10-10 18-14 20-5-3-14-10-14-20 0-7 6-13 14-13Z" fill="#dfa368"/>
+      <path d="m25 18 50 5" stroke="#efc68f" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="chocolate-wafer" viewBox="0 0 100 112">
+      <path d="m22 9 59 13-7 79-59-13Z" fill="#fff1df" stroke="#fff1df" stroke-width="8" stroke-linejoin="round"/>
+      <path d="m22 9 59 13-7 79-59-13Z" fill="#482019" stroke="#d3a06f" stroke-width="2"/>
+      <path d="m26 20 48 11-2 12-48-11zm-3 20 48 11-2 12-48-11zm-3 20 48 11-2 12-48-11" fill="#d5a574"/>
+      <path d="m31 22 41 9m-44 10 41 9m-44 10 41 9" stroke="#f5d6a7" stroke-width="2" opacity=".9"/>
+      <path d="m24 13 52 12" stroke="#f2c995" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="chocolate-strawberry" viewBox="0 0 100 112">
+      <path d="M50 9 59 18 75 14 73 30 88 38 79 52 82 70 66 78 59 96 42 91 27 98 21 80 6 70 13 53 6 38 23 30 22 15 40 18Z" fill="#fff1df" stroke="#fff1df" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M50 15 58 24 72 20 69 34 83 40 74 53 77 67 63 74 57 89 43 85 29 91 25 76 11 68 18 54 12 41 27 35 27 21 41 24Z" fill="#c94d5e" stroke="#dfad78" stroke-width="2"/>
+      <path d="M28 34c2-12 13-18 22-18 11 0 20 7 22 18-6 10-15 17-22 18-7-1-17-8-22-18Z" fill="#63301e"/>
+      <path d="M50 20c-4 9-4 18 0 27m-13-20 8 20m18-20-9 20" fill="none" stroke="#e8bd8b" stroke-width="2"/>
+      <path d="M39 19 32 9m28 10 7-10" stroke="#66864f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="34" cy="61" r="2" fill="#f8d7a6"/><circle cx="51" cy="70" r="2" fill="#f8d7a6"/><circle cx="66" cy="59" r="2" fill="#f8d7a6"/>
+    </symbol>
+    <symbol id="chocolate-coin" viewBox="0 0 100 112">
+      <circle cx="50" cy="54" r="42" fill="#fff1df" stroke="#fff1df" stroke-width="7"/>
+      <circle cx="50" cy="54" r="37" fill="#8b4b22" stroke="#e4b16f" stroke-width="4"/>
+      <circle cx="50" cy="54" r="29" fill="#ad6b32" stroke="#623117" stroke-width="2"/>
+      <path d="M50 32c-11 0-17 9-17 20 0 12 8 22 17 27 9-5 17-15 17-27 0-11-6-20-17-20Z" fill="#713718"/>
+      <path d="M50 39v29m-8-19c5-6 14-7 18-2m-18 12c5 5 13 5 18 1" fill="none" stroke="#edc78d" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+  <div id="chocolateDecor" data-scene="lock" aria-hidden="true">
+    <svg class="chocolate-cutout"><use href="#chocolate-bar"></use></svg>
+    <svg class="chocolate-cutout"><use href="#chocolate-bonbon"></use></svg>
+    <svg class="chocolate-cutout"><use href="#chocolate-truffle"></use></svg>
+    <svg class="chocolate-cutout"><use href="#chocolate-cacao"></use></svg>
+  </div>
   <div id="unlockCurtain" class="unlock-curtain" role="dialog" aria-modal="true" aria-labelledby="unlockTitle" hidden>
     <div class="unlock-card">
       <div class="unlock-heart" aria-hidden="true">♥</div>
@@ -39,9 +103,6 @@
           <button id="pinSubmit" class="btn" type="submit">Unlock our story</button>
           <p id="pinFeedback" class="pin-feedback" aria-live="polite"></p>
         </form>
-        <p id="previewEntry" class="preview-entry">
-          <a class="btn ghost" href="birthday.html?preview=1">Preview all pages</a>
-        </p>
       </div>
     </section>
 
@@ -139,11 +200,6 @@
       <button id="galleryNext" class="gallery-control gallery-next" type="button" aria-label="Next photo">›</button>
     </div>
   </dialog>
-
-  <div id="previewModeNotice" class="preview-mode-notice" role="status" hidden>
-    <span>Preview mode — scroll freely through every page</span>
-    <a href="birthday.html">Exit preview</a>
-  </div>
 
   <script src="src/scripts/birthday.js" defer></script>
   <script src="src/rose/languages.js" defer></script>

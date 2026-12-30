@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const read = relativePath => readFileSync(path.join(root, relativePath), "utf8");
 
 test("entry pages resolve every local HTML and CSS asset", () => {
-  for (const htmlPath of ["birthday.html", "index.html"]) {
+  for (const htmlPath of ["birthday.html", "index.html", "rose.html"]) {
     const html = read(htmlPath);
     for (const [, reference] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
       if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(reference)) continue;
@@ -34,12 +34,16 @@ test("entry pages resolve every local HTML and CSS asset", () => {
 
 test("birthday scenes and deferred scripts stay in sequence", () => {
   const html = read("birthday.html");
+  const index = read("index.html");
+  assert.match(index, /location\.replace\(destination\.href\)/);
+  assert.match(index, /new URL\("birthday\.html", location\.href\)/);
+  assert.match(read("rose.html"), /<title>A Rose for You/);
   const scenes = [...html.matchAll(/<section\s+id="([^"]+)"\s+class="scene(?:\s[^"]*)?"/g)]
     .map(([, id]) => id);
   assert.deepEqual(scenes, ["lock", "rose", "hello", "letter", "gallery", "surprise", "garden"]);
   assert.doesNotMatch(html, /data-go=/);
-  assert.match(html, /href="birthday\.html\?preview=1">Preview all pages/);
-  assert.match(html, /id="previewModeNotice"/);
+  assert.doesNotMatch(html, /Preview all pages|previewModeNotice|Preview mode/);
+  assert.doesNotMatch(read("README.md"), /Preview all pages|preview=1/);
   assert.match(html, /id="pinForm" class="pin-form" hidden/);
   assert.match(html, /id="unlockCurtain"/);
   assert.match(html, /id="skipUnlock"/);
@@ -86,6 +90,24 @@ test("birthday scenes and deferred scripts stay in sequence", () => {
   assert.match(birthdayScript, /location\.hash === "#preview"/);
   assert.match(birthdayScript, /if \(started && !previewMode\) startPageHold/);
   assert.ok(existsSync(path.join(root, "her-garden/dist-single/index.html")));
+});
+
+test("each birthday scene selects its own decorative chocolate cutouts", () => {
+  const html = read("birthday.html");
+  const script = read("src/scripts/birthday.js");
+  const symbols = new Set([...html.matchAll(/<symbol id="(chocolate-[^"]+)"/g)]
+    .map(([, id]) => id));
+  const map = script.match(/const chocolateCuts = \{([\s\S]*?)\n\};/);
+  assert.ok(map, "chocolate cutout map is present");
+
+  const scenes = [...map[1].matchAll(/^\s+(\w+): \[([^\]]+)\]/gm)]
+    .map(([, id, references]) => [id, [...references.matchAll(/"([^"]+)"/g)].map(([, name]) => name)]);
+  assert.deepEqual(scenes.map(([id]) => id), ["lock", "rose", "hello", "letter", "gallery", "surprise", "garden"]);
+  assert.equal(new Set(scenes.map(([, ids]) => ids.join(","))).size, scenes.length);
+  for (const [scene, ids] of scenes) {
+    assert.equal(ids.length, 4, `${scene} has four cutouts`);
+    for (const id of ids) assert.ok(symbols.has(id), `${scene} references missing ${id}`);
+  }
 });
 
 test("every gallery original has an optimized thumbnail", () => {

@@ -1,6 +1,15 @@
 const PAGE_ORDER = ["lock", "rose", "hello", "letter", "gallery", "surprise", "garden"];
 const PAGE_DWELL_MS = 10_000;
 const BIRTHDAY_PIN = "0101";
+const chocolateCuts = {
+  lock: ["chocolate-bar", "chocolate-bonbon", "chocolate-truffle", "chocolate-cacao"],
+  rose: ["chocolate-cacao", "chocolate-strawberry", "chocolate-filled", "chocolate-coin"],
+  hello: ["chocolate-bonbon", "chocolate-filled", "chocolate-strawberry", "chocolate-bar"],
+  letter: ["chocolate-truffle", "chocolate-wafer", "chocolate-cacao", "chocolate-bonbon"],
+  gallery: ["chocolate-strawberry", "chocolate-coin", "chocolate-filled", "chocolate-wafer"],
+  surprise: ["chocolate-coin", "chocolate-bonbon", "chocolate-truffle", "chocolate-filled"],
+  garden: ["chocolate-cacao", "chocolate-strawberry", "chocolate-wafer", "chocolate-coin"]
+};
 const previewMode =
   new URLSearchParams(location.search).get("preview") === "1" ||
   location.hash === "#preview";
@@ -48,6 +57,15 @@ const galleryImages = [
 ];
 
 const $ = id => document.getElementById(id);
+function updateChocolateCuts(sceneId) {
+  const cuts = chocolateCuts[sceneId];
+  if (!cuts) return;
+  $("chocolateDecor").dataset.scene = sceneId;
+  $("chocolateDecor").querySelectorAll(".chocolate-cutout use").forEach((use, index) => {
+    use.setAttribute("href", `#${cuts[index]}`);
+  });
+}
+
 let started = false;
 let particles = [];
 let animating = false;
@@ -73,6 +91,7 @@ let pageHoldActive = false;
 function activateScene(id) {
   if (id === activeSceneId) return;
   activeSceneId = id;
+  updateChocolateCuts(id);
   document.querySelectorAll(".scene").forEach(s => s.classList.toggle("on", s.id === id));
   galleryVisible = id === "gallery";
   if (galleryVisible && !galleryRendered) renderGallery();
@@ -226,8 +245,6 @@ if (previewMode) {
   prepareBirthdayContent();
   $("birthdayPages").classList.add("unlocked");
   document.documentElement.classList.add("unlocked");
-  $("previewEntry").hidden = true;
-  $("previewModeNotice").hidden = false;
 }
 
 function showPinPrompt() {
