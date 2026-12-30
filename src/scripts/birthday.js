@@ -6,25 +6,15 @@ const previewMode =
   location.hash === "#preview";
 
 const C = {
-  name: "My Dear Love",
-  from: " Kuchhu Puchhu",
+  name: "Bachhuuu",
+  from: " Moluuu",
   target: new Date(2027, 0, 1, 0, 0, 0),
   letter: [
-    "Sabai vanda pahila Happy Birthday 🥰😘 Dherai Dherai Subhkamna aaune naya din ko lagi. Malai tha xa aaj timro lagi khas din ho, tara m timi sang huna sakena. But I wish you a very Happy Returns of the day—when you came into this world and became destined to come into my life. 💗",
-    "You make ordinary days feel like they are going somewhere beautiful. You are my favorite person to laugh with, to be quiet with, and to dream beside.",
-    "And I am very sorry for not being with you on your special day. But I promise you that I will be with you soon, and we will celebrate together. 🥺",
-    "I love you more than I can say, more than I can show, more than I can explain, and more than I can imagine."
+    "Sabai vanda pahila Happy Birthday 🥰😘 Dherai Dherai shubhakamana aaune naya din ko lagi. Timlai kaile kai naramro na hos ani timle chaheko sabai kura pura hos💗",
+    "Timi le sadharan din haru lai pani kunai sundar thau tira badhirako jasto mahasus garauxau. Timisanga hasna, chupchap basna, ra sangai sapana dekhna malai sabai bhanda mn parxa.",
+    "M timilai bhanna, dekhauna, bujhauna, ra kalpana garna sakne bhanda pani dherai maya garchhu.",
+    "Timro yo khas din ma timisanga huna nasakeko ma, malai maaf gara, tra m chadai timi sanga hunxu ani hami sangai yo din manaune xam.🥺"
   ],
-  letterRomanizedNepali: {
-    greeting: "Mero pyaro maya,",
-    paragraphs: [
-      "Sabai bhanda pahila, timilai janmadinko dherai dherai shubhakamana 🥰😘 Aune naya dinharuko lagi pani dherai dherai shubhakamana. Aaja timro lagi khas din ho bhanera malai thaha chha, tara ma timisanga huna sakina. Timi yo sansarma aayeko tyo din—mero jindagima aauna timro bhagya lekheko din—ko dherai dherai shubhakamana. 💗",
-      "Timi le sadharan dinharulai pani kunai sundar thau tira badhirako jasto mahasus garaunchhau. Timisanga hasna, chupchap basna, ra sangai sapana dekhna malai sabai bhanda dherai man parchha.",
-      "Timro yo khas dinma timisanga huna nasakeko ma, malai maaf gara. Tara ma chadai timisanga hunchhu bhanera wada garchhu, ani hami sangai yo din manaunechhau. 🥺",
-      "Ma timilai bhanna, dekhauna, bujhauna, ra kalpana garna sakne bhanda pani dherai maya garchhu."
-    ],
-    signoff: "Sadhai timrai,"
-  },
 };
 
 const galleryImages = [
@@ -206,14 +196,10 @@ let countdownTimer = 0;
 let countdownComplete = false;
 let unlockTransitionTimer = 0;
 function pad(n) { return String(n).padStart(2, "0"); }
-let letterLanguage = "english";
 function renderLetter() {
-  const translated = letterLanguage === "romanized-nepali";
-  const paragraphs = translated ? C.letterRomanizedNepali.paragraphs : C.letter;
   const paper = $("letterPaper");
   paper.replaceChildren();
-  paper.lang = translated ? "ne-Latn" : "en";
-  paper.dataset.language = letterLanguage;
+  paper.lang = "ne-Latn";
 
   function appendLine(tagName, className, text, delay) {
     const line = document.createElement(tagName);
@@ -223,40 +209,15 @@ function renderLetter() {
     paper.append(line);
   }
 
-  appendLine(
-    "div",
-    "hand",
-    translated ? C.letterRomanizedNepali.greeting : `Dear ${C.name},`,
-    0
-  );
-  paragraphs.forEach((text, index) => appendLine("p", "", text, .25 + index * .8));
-  appendLine(
-    "div",
-    "hand",
-    translated
-      ? `${C.letterRomanizedNepali.signoff}${C.from}`
-      : `Yours, ${C.from}`,
-    .25 + paragraphs.length * .8
-  );
-
-  $("letterEnglish").setAttribute("aria-pressed", String(!translated));
-  $("letterRomanizedNepali").setAttribute("aria-pressed", String(translated));
+  appendLine("div", "hand", `Dear ${C.name},`, 0);
+  C.letter.forEach((text, index) => appendLine("p", "", text, .25 + index * .8));
+  appendLine("div", "hand", `Yours, ${C.from}`, .25 + C.letter.length * .8);
 }
 
 function prepareBirthdayContent() {
   $("birthdayTitle").textContent = `Happy birthday, ${C.name}`;
   renderLetter();
 }
-
-$("letterEnglish").addEventListener("click", () => {
-  letterLanguage = "english";
-  renderLetter();
-});
-$("letterRomanizedNepali").addEventListener("click", () => {
-  letterLanguage = "romanized-nepali";
-  renderLetter();
-});
-$("letterPrint").addEventListener("click", () => window.print());
 
 $("skipUnlock").addEventListener("click", finishUnlockTransition);
 

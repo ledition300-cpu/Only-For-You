@@ -43,8 +43,7 @@ test("birthday scenes and deferred scripts stay in sequence", () => {
   assert.match(html, /id="pinForm" class="pin-form" hidden/);
   assert.match(html, /id="unlockCurtain"/);
   assert.match(html, /id="skipUnlock"/);
-  assert.match(html, /id="letterRomanizedNepali"/);
-  assert.match(html, /id="letterPrint"/);
+  assert.doesNotMatch(html, /letterRomanizedNepali|letterPrint|Nepali \(English letters\)|Print letter/);
   assert.match(html, /id="galleryField" class="gallery-field"/);
   assert.doesNotMatch(html, /galleryMotionToggle|Pause floating photos/);
   assert.match(html, /id="surprisePortrait" class="surprise-portrait" src="assets\/download\.png"/);
@@ -67,10 +66,9 @@ test("birthday scenes and deferred scripts stay in sequence", () => {
   assert.match(birthdayScript, /function updateBirthdayCountdown\(/);
   assert.match(birthdayScript, /if \(!started && remaining <= 0\) showPinPrompt\(\)/);
   assert.match(birthdayScript, /pin !== BIRTHDAY_PIN/);
-  assert.match(birthdayScript, /letterRomanizedNepali: \{/);
-  assert.match(birthdayScript, /paper\.lang = translated \? "ne-Latn" : "en"/);
-  assert.match(birthdayScript, /letterPrint"\)\.addEventListener\("click", \(\) => window\.print\(\)\)/);
-  assert.match(read("src/styles/birthday.css"), /@media print/);
+  assert.doesNotMatch(birthdayScript, /letterRomanizedNepali|letterLanguage|window\.print\(\)/);
+  assert.match(birthdayScript, /paper\.lang = "ne-Latn"/);
+  assert.doesNotMatch(read("src/styles/birthday.css"), /@media print|letter-language/);
   const styles = read("src/styles/birthday.css");
   assert.doesNotMatch(styles, /gallery-drift|gallery-revolve|gallery-ring|rotateX\(/);
   assert.match(birthdayScript, /function animateGalleryMotion\(/);
